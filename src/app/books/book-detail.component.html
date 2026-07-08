@@ -1,0 +1,24 @@
+@if (bookQuery.isPending()) {
+  <p class="text-sm text-gray-500">Loading book…</p>
+} @else if (bookQuery.isError()) {
+  <p class="text-sm text-red-600">Failed to load book.</p>
+} @else {
+  @if (book(); as currentBook) {
+    <mat-card class="max-w-sm">
+      <div class="relative aspect-[3/4] overflow-hidden bg-gray-100">
+        @if (hasCover()) {
+          <img [ngSrc]="currentBook.cover" [alt]="currentBook.title" fill class="object-contain" />
+        } @else {
+          <div class="flex h-full w-full items-center justify-center">
+            <span class="text-sm font-medium text-gray-500">No cover available</span>
+          </div>
+        }
+      </div>
+
+      <mat-card-header>
+        <mat-card-title>{{ currentBook.title }}</mat-card-title>
+        <mat-card-subtitle>{{ currentBook.author }}</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+  }
+}
